@@ -1,10 +1,10 @@
 import { Stage } from "../stage/Stage.js";
 import { Item } from "../item/Item.js";
-import { LetterItem } from "../letter/LetterItem.js";
+import { randint, contrastColor } from "../utils/utils.js";
 
-export class John_3_16 extends Stage {
+export class Stage1 extends Stage {
   setDimensions() {
-    this.width = 600;
+    this.width = 800;
     this.height = 400;
   }
 
@@ -26,37 +26,115 @@ export class John_3_16 extends Stage {
       .addProperty("restitution", 0.8)
       .build(175, 300);
 
+    this.coatRack = new Item(this)
+      .addPart("rectangle", "#562e0c", 0, 0, 8, 300)
+      .addPart("rectangle", "#562e0c", -12.5, -115, 8, 50, {
+        angle: Math.PI * 0.85,
+      })
+      .addPart("rectangle", "#562e0c", 12.5, -115, 8, 50, {
+        angle: Math.PI * -0.85,
+      })
+      .addPart("rectangle", "#562e0c", -20, -65, 8, 65, {
+        angle: Math.PI * 0.775,
+      })
+      .addPart("rectangle", "#562e0c", 20, -65, 8, 65, {
+        angle: Math.PI * -0.775,
+      })
+      .addPart("rectangle", "#562e0c", -20, 140, 8, 60, {
+        angle: Math.PI / 3,
+      })
+      .addPart("rectangle", "#562e0c", 20, 140, 8, 60, {
+        angle: (Math.PI * 2) / 3,
+      })
+      .addPart("circle", "#562e0c", -27.5, -140, 8)
+      .addPart("circle", "#562e0c", 0, -155, 8)
+      .addPart("circle", "#562e0c", 26.5, -140, 8)
+      .addPart("circle", "#562e0c", -45, -93.5, 8)
+      .addPart("circle", "#562e0c", 45, -93.5, 8)
+      .addPart("circle", "#562e0c", -45, 155, 8)
+      .addPart("circle", "#562e0c", 0, 155, 8)
+      .addPart("circle", "#562e0c", 45, 155, 8)
+      .build(450, 200);
+
     this.hat = new Item(this)
-      .addPart("circle", "blue", 100, 100, 30)
-      .addOverlay("fillRect", "green", 100, 100, 20, 20)
-      .addProperty("restitution", 0.8)
-      .build();
+      .addPart("rect", "brown", 0, 120, 50, 50)
+      .addPart("rect", "brown", 0, 140, 80, 20)
+      .build(100, 200);
 
-    const particleRadius = 5;
-    const grid = Matter.Composites.stack(150, -100, 10, 10, 2, 2, (x, y) => {
-      return Matter.Bodies.circle(x, y, particleRadius, {
-        friction: 0.00001,
-        collisionFilter: { group: -1 },
-      });
-    });
+    this.plate = new Item(this)
+      .addPart("rect", "lightgrey", 0, 140, 80, 5)
+      .addPart("rect", "lightgrey", 0, 145, 50, 5)
+      .addProperty("restitution", 0.5)
+      .build(250, 240);
 
-    // 2. Pin the top row in place (make them static)
-    grid.bodies.forEach((body, idx) => {
-      if (idx < 10 || idx > 90 || idx % 10 == 0 || idx % 10 == 9) {
-        body.isStatic = true;
+    this.bread1 = new Item(this)
+      .addPart("rect", "tan", 0, 0, 50, 5)
+      .addProperty("restitution", 0.5)
+      .build(245, 200);
+
+    this.cheese = new Item(this)
+      .addPart("rect", "beige", 0, 0, 40, 3)
+      .addProperty("restitution", 0.5)
+      .build(245, 210);
+
+    this.ham = new Item(this)
+      .addPart("rect", "pink", 0, 0, 40, 6)
+      .addProperty("restitution", 0.5)
+      .build(245, 220);
+
+    this.bread2 = new Item(this)
+      .addPart("rect", "tan", 0, 0, 50, 5)
+      .addProperty("restitution", 0.5)
+      .build(245, 230);
+
+    this.bookshelf = new Item(this)
+      .addPart("rectangle", "#562e0c", 0, -125, 150, 20)
+      .addPart("rectangle", "#562e0c", 0, 0, 150, 20)
+      .addPart("rectangle", "#562e0c", 0, 125, 150, 20)
+      .addUnderlay("fillRect", "#a35918", -70, -120, 140, 240)
+      .addUnderlay("fillRect", "#562e0c", -70, -120, 20, 240)
+      .addUnderlay("fillRect", "#562e0c", -70 + 120, -120, 20, 240)
+      .build(650, 200);
+
+    const titles = [
+      "Ethics",
+      "Logic",
+      "The Odyssey",
+      "Geography",
+      "Optics",
+      "Chemistry",
+      "Physics",
+      "Mathematics",
+      "Astronomy",
+      "Biology",
+    ];
+
+    for (let i = 1; i <= 10; i++) {
+      const r = randint(0, 256);
+      const g = randint(0, 256);
+      const b = randint(0, 256);
+
+      const color = `rgb(${r}, ${g}, ${b})`;
+      const inverseColor = contrastColor(r, g, b);
+
+      this[`book${i}`] = new Item(this)
+        .addPart(
+          "rectangle",
+          color,
+          610 + 20 * ((i - 1) % 5),
+          150 + (i > 5 ? 100 : 0),
+          60 + Math.random() * 30,
+          20,
+        )
+        .addOverlay("fillText", inverseColor, titles[i - 1], 0, 4)
+        .build();
+
+      Matter.Body.setAngle(this[`book${i}`].body, Math.PI / 2);
+
+      if (titles[i - 1] === "The Odyssey") {
+        this.odyssey = this[`book${i}`];
       }
-    });
-
-    // 3. Connect the grid bodies into a mesh with cross braces
-    Matter.Composites.mesh(grid, 10, 10, true, {
-      stiffness: 0.05,
-      render: {
-        type: "line",
-        strokeStyle: "#000000",
-      },
-    });
-
-    this.add(grid);
+    }
   }
 
   defineBlanks() {
@@ -69,19 +147,13 @@ export class John_3_16 extends Stage {
       },
       {
         // FIXME: need to fill in everything below
-        answer: null,
+        answer: this.odyssey,
         resolve(blank) {
           blank.outerHTML = blank.innerHTML;
         },
       },
       {
-        answer: null,
-        resolve(blank) {
-          blank.outerHTML = blank.innerHTML;
-        },
-      },
-      {
-        answer: null,
+        answer: this.ham,
         resolve(blank) {
           blank.outerHTML = blank.innerHTML;
         },
@@ -92,13 +164,5 @@ export class John_3_16 extends Stage {
   beforeRender(ctx) {
     ctx.fillStyle = "#f002";
     ctx.fillRect(0, 0, this.width, this.height);
-  }
-
-  afterRender(ctx) {
-    const span = document.querySelectorAll("#quote .blank")[2];
-    const rect = this.convertToStage(span.getBoundingClientRect());
-
-    ctx.fillStyle = "#f009";
-    ctx.fillRect(rect.x, rect.y, rect.w, rect.h);
   }
 }

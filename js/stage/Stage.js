@@ -126,7 +126,7 @@ export class Stage {
 
   formatText(text) {
     text = text.replace(/\[(.*?)\]/g, '<span class="blank">$1</span>');
-    text = text.replace(/\*(.*?)\*/g, '<i>$1</i>');
+    text = text.replace(/\*(.*?)\*/g, "<i>$1</i>");
 
     return text;
   }
@@ -203,6 +203,12 @@ export class Stage {
     }
   }
 
+  renderUnderlays(ctx) {
+    this.items.forEach((item) => {
+      item.renderUnderlays(ctx);
+    });
+  }
+
   beforeRender(ctx) {}
 
   renderOverlays(ctx) {
@@ -240,9 +246,9 @@ export class Stage {
   }
 
   checkBlanks() {
-    document.querySelectorAll(".blank").forEach((blank, index) => {
-      if (!this.selectedItem) return;
-      if (this.selectedItem !== this.blanks[index].answer) return;
+    for (const [index, blank] of document.querySelectorAll(".blank").entries()) {
+      if (!this.selectedItem) continue;
+      if (this.selectedItem !== this.blanks[index].answer) continue;
 
       const rectBounds = this.convertToStage(blank.getBoundingClientRect());
 
@@ -253,13 +259,15 @@ export class Stage {
         rectBounds.h,
       );
 
-      if (!Matter.Collision.collides(this.selectedItem.body, rectangle)) return;
+      if (!Matter.Collision.collides(this.selectedItem.body, rectangle)) continue;
 
       this.remove(this.selectedItem.body);
       this.items = this.items.filter((item) => item !== this.selectedItem);
 
       this.blanks[index].resolve(blank);
-    });
+      this.blanks.splice(index, 1);
+      return;
+    }
   }
 
   resizeEnclosure() {

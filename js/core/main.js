@@ -4,7 +4,7 @@
  */
 import { createEngine } from "./engine.js";
 import { StageManager } from "../stage/StageManager.js";
-import { John_3_16 } from "../stages/Stage1.js";
+import { Stage1 } from "../stages/Stage1.js";
 
 const { engine, render, runner } = createEngine();
 
@@ -21,7 +21,7 @@ export const mouse = { x: 0, y: 0 };
 Matter.Runner.run(runner, engine);
 Matter.Render.run(render);
 
-manager.setStage(John_3_16);
+manager.setStage(Stage1);
 resize();
 
 Matter.Events.on(engine, "collisionStart", (e) => {
@@ -87,6 +87,7 @@ Matter.Events.on(render, "beforeRender", () => {
   ctx.scale(k, k);
 
   manager.stage.beforeRender(ctx);
+  manager.stage.renderUnderlays(ctx);
 
   ctx.restore();
 });

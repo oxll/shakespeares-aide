@@ -5,6 +5,7 @@ export class Item {
     this.stage = stage;
     this.body = Matter.Body.create();
     this.parts = [];
+    this.underlayData = [];
     this.overlayData = [];
     this.initialPosition = null;
     this.defaultRestitution = null;
@@ -42,6 +43,11 @@ export class Item {
     }
 
     this.parts.push(part);
+    return this;
+  }
+
+  addUnderlay(underlay, color, ...dimensions) {
+    this.underlayData.push({ underlay, color, dimensions });
     return this;
   }
 
@@ -111,20 +117,60 @@ export class Item {
     return this.containsPoint(mouse);
   }
 
+  renderUnderlays(ctx) {
+    ctx.save();
+
+    ctx.translate(this.body.position.x, this.body.position.y);
+    ctx.rotate(this.body.angle);
+
+    for (const data of this.underlayData) {
+      ctx.lineWidth = 1;
+      ctx.strokeStyle = data.color;
+      ctx.fillStyle = data.color;
+
+      ctx.beginPath();
+
+      if (data.underlay === "fillText") {
+        ctx.save();
+        ctx.translate(ctx.measureText(data.dimensions[0]).width / -2, 0);
+        ctx.fillText(...data.dimensions);
+        ctx.restore();
+      } else {
+        ctx[data.underlay](...data.dimensions);
+      }
+
+      ctx.stroke();
+      ctx.fill();
+    }
+
+    ctx.restore();
+  }
+
   renderOverlays(ctx) {
     ctx.save();
 
     ctx.translate(this.body.position.x, this.body.position.y);
-
     ctx.rotate(this.body.angle);
 
-    ctx.translate(-this.initialPosition.x, -this.initialPosition.y);
-
-    this.overlayData.forEach((data) => {
+    for (const data of this.overlayData) {
+      ctx.lineWidth = 1;
       ctx.strokeStyle = data.color;
       ctx.fillStyle = data.color;
-      ctx[data.overlay](...data.dimensions);
-    });
+
+      ctx.beginPath();
+
+      if (data.overlay === "fillText") {
+        ctx.save();
+        ctx.translate(ctx.measureText(data.dimensions[0]).width / -2, 0);
+        ctx.fillText(...data.dimensions);
+        ctx.restore();
+      } else {
+        ctx[data.overlay](...data.dimensions);
+      }
+
+      ctx.stroke();
+      ctx.fill();
+    }
 
     ctx.restore();
   }

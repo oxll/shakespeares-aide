@@ -10,13 +10,13 @@ function verticesFrom(pathId) {
 
   const polygon = pathVertices.map(({ x, y }) => [x, y]);
 
-  console.log("no holes/crossovers?:", decomp.isSimple(polygon));
+  //console.log("no holes/crossovers?:", decomp.isSimple(polygon));
 
   decomp.makeCCW(polygon);
 
   let vertices = decomp.quickDecomp(polygon);
 
-  console.log(JSON.stringify(vertices));
+  //console.log(JSON.stringify(vertices));
 
   return vertices;
 }
