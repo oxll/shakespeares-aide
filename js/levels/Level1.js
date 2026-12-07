@@ -161,6 +161,12 @@ export class Level1 extends Level {
   }
 
   beforeRender(ctx) {
-    //ctx.fillRect(100, 100, 200, 200);
+    ctx.fillStyle = "#3e2812";
+    ctx.fillRect(100, 100, 100, 100);
+    ctx.fillStyle = "skyblue";
+    ctx.fillRect(105, 105, 90, 90);
+    ctx.fillStyle = "#3e2812";
+    ctx.fillRect(147.5, 100, 5, 100);
+    ctx.fillRect(100, 147.5, 100, 5);
   }
 }

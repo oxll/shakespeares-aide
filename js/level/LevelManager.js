@@ -10,6 +10,8 @@ export class LevelManager {
     this.engine = engine;
     this.render = render;
     this.levels = [Level1, Level2, Level3, LevelSelect];
+    this.levelLockStatus = new Array(this.levels.length).fill(true);
+    this.levelLockStatus[0] = false;
     this.level = null;
 
     this.winScreenOpacity = 0;

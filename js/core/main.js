@@ -147,15 +147,17 @@ document
   .addEventListener("click", () => manager.resetLevel());
 
 document.getElementById("next-level").addEventListener("click", () => {
-  leaveMainMenu();
+  if (isOnMainMenu) {
+    leaveMainMenu();
 
-  document.getElementById("next-level").textContent = "Next Level";
+    document.getElementById("next-level").textContent = "Next Level";
 
-  document.querySelector("#win-screen .select-level").style.display = "block";
-
-  manager.nextLevel();
-
-  document.getElementById("info-div").style.display = "block";
+    document.querySelector("#win-screen .select-level").style.display = "block";
+    document.getElementById("info-div").style.display = "block";
+    manager.setLevel(Level1);
+  } else {
+    manager.nextLevel();
+  }
 });
 
 document.querySelectorAll(".info").forEach((button) => {

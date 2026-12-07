@@ -273,6 +273,12 @@ export class Level {
     if (!this.hasWon()) return;
 
     if (this.winScreenOpacity == 0) {
+      const nextIndex = this.manager.levels.indexOf(this.constructor) + 1;
+
+      if (nextIndex < this.manager.levels.length) {
+        this.manager.levelLockStatus[nextIndex] = false;
+      }
+
       document.getElementById("reset-level").disabled = true;
     }
 
@@ -312,9 +318,20 @@ export class Level {
       }
 
       document.getElementById("win-screen").style.display = "block";
+
       if (!isOnMainMenu) {
-        document.getElementById("win-msg").textContent = randomWinMessage();
+        if (this.manager.levelLockStatus.at(-1)) {
+          document.getElementById("win-msg").textContent = randomWinMessage();
+        } else {
+          document.getElementById("win-msg").textContent =
+            "You beat all the levels!";
+        }
       }
+
+      if (!this.manager.levelLockStatus.at(-1)) {
+        document.getElementById("next-level").style.display = "none";
+      }
+
       this.winScreenIsRendered = true;
     } else {
       document.getElementById("win-screen").style.opacity =
