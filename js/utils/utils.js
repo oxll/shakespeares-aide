@@ -25,3 +25,9 @@ export function contrastColor(r, g, b) {
   const luminance = getLuminance(r, g, b);
   return luminance > 0.179 ? "black" : "white";
 }
+
+const winMessages = ["Congratulations!", "Well done!"];
+
+export function randomWinMessage() {
+  return winMessages[randint(0, winMessages.length)];
+}

@@ -1,8 +1,8 @@
 import { mouse } from "../core/main.js";
 
 export class Item {
-  constructor(stage) {
-    this.stage = stage;
+  constructor(level) {
+    this.level = level;
     this.body = Matter.Body.create();
     this.parts = [];
     this.underlayData = [];
@@ -62,16 +62,16 @@ export class Item {
   }
 
   build(x, y) {
-    if (!this.stage.items.includes(this)) {
-      this.stage.items.push(this);
+    if (!this.level.items.includes(this)) {
+      this.level.items.push(this);
     }
 
     if (this.parts.length) {
       Matter.Body.setParts(this.body, this.parts);
     }
 
-    if (!this.stage.bodies().includes(this)) {
-      this.stage.add(this.body);
+    if (!this.level.bodies().includes(this)) {
+      this.level.add(this.body);
     }
 
     if (typeof x === "number" && typeof y === "number") {

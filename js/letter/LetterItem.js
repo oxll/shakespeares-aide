@@ -2,8 +2,8 @@ import { Item } from "../item/Item.js";
 import { letterVertices } from "./letterVertices.js";
 
 export class LetterItem extends Item {
-  constructor(stage, letter) {
-    super(stage);
+  constructor(level, letter) {
+    super(level);
 
     this.letter = letter;
     this.body = this.bodyFrom(letterVertices[letter]);
@@ -48,15 +48,15 @@ export class LetterItem extends Item {
       this.overlayOffsetYRatio * this.size,
     );
 
-    const stageRatio = this.stage.width / this.stage.height;
+    const levelRatio = this.level.width / this.level.height;
     const windowRatio = window.innerWidth / window.innerHeight;
 
     let reverseScaleFactor;
 
-    if (windowRatio < stageRatio) {
-      reverseScaleFactor = this.stage.width / window.innerWidth;
+    if (windowRatio < levelRatio) {
+      reverseScaleFactor = this.level.width / window.innerWidth;
     } else {
-      reverseScaleFactor = this.stage.height / window.innerHeight;
+      reverseScaleFactor = this.level.height / window.innerHeight;
     }
 
     //reverseScaleFactor *= 1.15;
@@ -85,11 +85,11 @@ export class LetterItem extends Item {
     const quote = document.getElementById("quote");
     const quoteFontSize = window.getComputedStyle(quote).fontSize;
 
-    const ctx = this.stage.render.context;
+    const ctx = this.level.render.context;
     ctx.font = `${quoteFontSize} Libre Baskerville`;
 
     let size = ctx.measureText(this.letter).width;
-    size *= this.stage.fullWidth() / window.innerWidth;
+    size *= this.level.absRect().width / window.innerWidth;
 
     const scaleFactor = size / this.size;
     Matter.Body.scale(this.body, scaleFactor, scaleFactor);

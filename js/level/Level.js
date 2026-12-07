@@ -1,12 +1,13 @@
 import { Item } from "../item/Item.js";
 import { LetterItem } from "../letter/LetterItem.js";
 import { mouse } from "../core/main.js";
-import { map } from "../utils/utils.js";
+import { map, randomWinMessage } from "../utils/utils.js";
 
-export class Stage {
-  constructor(engine, render) {
+export class Level {
+  constructor(engine, render, manager) {
     this.engine = engine;
     this.render = render;
+    this.manager = manager;
 
     this.composite = Matter.Composite.create();
     this.width = 400;
@@ -20,40 +21,39 @@ export class Stage {
     this.items = [];
     this.blanks = [];
     this.selectedItem = null;
+
+    this.winScreenOpacity = 1;
+    this.winScreenIsRendered = false;
   }
 
   setDimensions() {}
 
-  fullArea() {
-    let width, height;
+  absRect() {
+    let x, y, width, height;
 
-    const stageRatio = this.width / this.height;
+    const levelRatio = this.width / this.height;
     const windowRatio = window.innerWidth / window.innerHeight;
 
-    if (windowRatio < stageRatio) {
+    if (windowRatio < levelRatio) {
       width = this.width;
       height = this.width / windowRatio;
+      x = 0;
+      y = this.height - height;
     } else {
       width = this.height * windowRatio;
       height = this.height;
+      x = this.width / 2 - width / 2;
+      y = 0;
     }
 
-    return { width, height };
+    return { x, y, width, height };
   }
 
-  fullWidth() {
-    return this.fullArea().width;
-  }
-
-  fullHeight() {
-    return this.fullArea().height;
-  }
-
-  convertToStage(rect) {
-    const stageRatio = this.width / this.height;
+  convertToLevel(rect) {
+    const levelRatio = this.width / this.height;
     const windowRatio = window.innerWidth / window.innerHeight;
 
-    if (windowRatio < stageRatio) {
+    if (windowRatio < levelRatio) {
       const convertedHeight = this.width / windowRatio;
 
       const x = map(rect.left, 0, window.innerWidth, 0, this.width);
@@ -131,7 +131,7 @@ export class Stage {
     return text;
   }
 
-  loadquote() {
+  loadQuote() {
     const quote = document.getElementById("quote");
     const citation = document.getElementById("citation");
 
@@ -161,6 +161,10 @@ export class Stage {
 
   remove(body) {
     Matter.Composite.remove(this.composite, body);
+  }
+
+  clear() {
+    Matter.Composite.clear(this.engine.world, true, false);
   }
 
   exit() {
@@ -204,6 +208,8 @@ export class Stage {
   }
 
   renderUnderlays(ctx) {
+    if (this.winScreenIsRendered) return;
+
     this.items.forEach((item) => {
       item.renderUnderlays(ctx);
     });
@@ -212,12 +218,102 @@ export class Stage {
   beforeRender(ctx) {}
 
   renderOverlays(ctx) {
+    if (this.winScreenIsRendered) return;
+
     this.items.forEach((item) => {
       item.renderOverlays(ctx);
     });
   }
 
   afterRender(ctx) {}
+
+  fadeWinScreenOut(ctx) {
+    if (this.hasWon()) return;
+
+    document.getElementById("navbar").style.display = "flex";
+    document.getElementById("quote-container").style.display = "block";
+
+    for (const canvas of document.querySelectorAll("canvas")) {
+      canvas.style.display = "inline";
+    }
+
+    if (this.winScreenOpacity > 0) {
+      ctx.fillStyle = `rgb(255, 255, 255, ${this.winScreenOpacity})`;
+
+      ctx.fillRect(
+        this.absRect().x,
+        this.absRect().y,
+        this.absRect().width,
+        this.absRect().height,
+      );
+
+      document.getElementById("win-screen").style.opacity =
+        this.winScreenOpacity;
+
+      this.winScreenOpacity -= 0.02;
+    } else {
+      this.winScreenOpacity = 0;
+
+      document.getElementById("win-screen").style.display = "none";
+
+      document.getElementById("navbar").style.zIndex = "3";
+
+      document.getElementById("next-level").disabled = false;
+      document.getElementById("select-level").disabled = false;
+    }
+  }
+
+  fadeWinScreenIn(ctx) {
+    if (!this.hasWon()) return;
+
+    if (this.winScreenOpacity == 0) {
+      document.getElementById("navbar").style.zIndex = -1;
+    }
+
+    if (this.winScreenOpacity < 2) {
+      this.winScreenOpacity += 0.015;
+    }
+
+    if (this.winScreenOpacity < 1) {
+      ctx.fillStyle = `rgb(255, 255, 255, ${this.winScreenOpacity})`;
+
+      ctx.fillRect(
+        this.absRect().x,
+        this.absRect().y,
+        this.absRect().width,
+        this.absRect().height,
+      );
+    } else if (!this.winScreenIsRendered) {
+      this.clear();
+
+      ctx.fillStyle = "#fff";
+
+      ctx.fillRect(
+        this.absRect().x,
+        this.absRect().y,
+        this.absRect().width,
+        this.absRect().height,
+      );
+
+      this.backgroundColor = "#fff";
+      this.applyBackgroundColor();
+
+      document.getElementById("navbar").style.display = "none";
+      document.getElementById("quote-container").style.display = "none";
+
+      for (const canvas of document.querySelectorAll("canvas")) {
+        canvas.style.display = "none";
+      }
+
+      document.getElementById("win-screen").style.display = "block";
+      document.getElementById("win-msg").textContent = randomWinMessage();
+
+      this.winScreenIsRendered = true;
+    } else {
+      document.getElementById("win-screen").style.opacity =
+        this.winScreenOpacity - 1;
+    }
+  }
 
   mousedown() {
     this.selectedItem = this.items.find((item) => {
@@ -228,7 +324,7 @@ export class Stage {
   }
 
   mouseup() {
-    this.checkBlanks();
+    this.updateBlanks();
     this.unselectItem();
   }
 
@@ -245,12 +341,14 @@ export class Stage {
     this.selectedItem = null;
   }
 
-  checkBlanks() {
-    for (const [index, blank] of document.querySelectorAll(".blank").entries()) {
+  updateBlanks() {
+    for (const [index, blank] of document
+      .querySelectorAll(".blank")
+      .entries()) {
       if (!this.selectedItem) continue;
       if (this.selectedItem !== this.blanks[index].answer) continue;
 
-      const rectBounds = this.convertToStage(blank.getBoundingClientRect());
+      const rectBounds = this.convertToLevel(blank.getBoundingClientRect());
 
       const rectangle = Matter.Bodies.rectangle(
         rectBounds.x + rectBounds.w / 2,
@@ -259,7 +357,8 @@ export class Stage {
         rectBounds.h,
       );
 
-      if (!Matter.Collision.collides(this.selectedItem.body, rectangle)) continue;
+      if (!Matter.Collision.collides(this.selectedItem.body, rectangle))
+        continue;
 
       this.remove(this.selectedItem.body);
       this.items = this.items.filter((item) => item !== this.selectedItem);
@@ -272,26 +371,26 @@ export class Stage {
 
   resizeEnclosure() {
     const windowRatio = window.innerWidth / window.innerHeight;
-    const stageW = this.width;
-    const stageH = this.height;
-    const w = stageH * windowRatio;
-    const h = stageW / windowRatio;
-    const t = Math.max(stageW, stageH);
+    const levelW = this.width;
+    const levelH = this.height;
+    const w = levelH * windowRatio;
+    const h = levelW / windowRatio;
+    const t = Math.max(levelW, levelH);
 
     this.enclosure.clearParts();
 
-    if (windowRatio < stageW / stageH) {
+    if (windowRatio < levelW / levelH) {
       this.enclosure
-        .addPart("rect", "", -t / 2, stageH - h / 2, t, h)
-        .addPart("rect", "", stageW + t / 2, stageH - h / 2, t, h)
-        .addPart("rect", "", stageW / 2, stageH - h - t / 2, stageW, t)
-        .addPart("rect", "", stageW / 2, stageH + t / 2, stageW, t);
+        .addPart("rect", "", -t / 2, levelH - h / 2, t, h)
+        .addPart("rect", "", levelW + t / 2, levelH - h / 2, t, h)
+        .addPart("rect", "", levelW / 2, levelH - h - t / 2, levelW, t)
+        .addPart("rect", "", levelW / 2, levelH + t / 2, levelW, t);
     } else {
       this.enclosure
-        .addPart("rect", "", stageW / 2 - w / 2 - t / 2, stageH / 2, t, stageH)
-        .addPart("rect", "", stageW / 2 + w / 2 + t / 2, stageH / 2, t, stageH)
-        .addPart("rect", "", stageW / 2, -t / 2, w, t)
-        .addPart("rect", "", stageW / 2, stageH + t / 2, w, t);
+        .addPart("rect", "", levelW / 2 - w / 2 - t / 2, levelH / 2, t, levelH)
+        .addPart("rect", "", levelW / 2 + w / 2 + t / 2, levelH / 2, t, levelH)
+        .addPart("rect", "", levelW / 2, -t / 2, w, t)
+        .addPart("rect", "", levelW / 2, levelH + t / 2, w, t);
     }
 
     this.enclosure.build();
@@ -301,5 +400,9 @@ export class Stage {
     for (const item of this.items) {
       if (item instanceof LetterItem) item.resize();
     }
+  }
+
+  hasWon() {
+    return !document.querySelector(".blank");
   }
 }

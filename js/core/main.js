@@ -3,14 +3,16 @@
  *
  */
 import { createEngine } from "./engine.js";
-import { StageManager } from "../stage/StageManager.js";
-import { Stage1 } from "../stages/Stage1.js";
+import { LevelManager } from "../level/LevelManager.js";
+import { Level1 } from "../stages/Level1.js";
+import { Level2 } from "../stages/Level2.js";
+import { LevelSelect } from "../stages/LevelSelect.js";
 
 const { engine, render, runner } = createEngine();
 
 const backdrop = document.getElementById("backdrop");
 
-const manager = new StageManager(engine, render);
+const manager = new LevelManager(engine, render);
 
 let dx = 0,
   dy = 0,
@@ -21,15 +23,15 @@ export const mouse = { x: 0, y: 0 };
 Matter.Runner.run(runner, engine);
 Matter.Render.run(render);
 
-manager.setStage(Stage1);
+manager.setLevel(Level2);
 resize();
 
 Matter.Events.on(engine, "collisionStart", (e) => {
   e.pairs.forEach((pair) => {
-    if (!manager.stage) return;
+    if (!manager.level) return;
 
-    const itemA = manager.stage.itemFromPart(pair.bodyA);
-    const itemB = manager.stage.itemFromPart(pair.bodyB);
+    const itemA = manager.level.itemFromPart(pair.bodyA);
+    const itemB = manager.level.itemFromPart(pair.bodyB);
 
     itemA.collisions.add(itemB);
     itemB.collisions.add(itemA);
@@ -38,10 +40,10 @@ Matter.Events.on(engine, "collisionStart", (e) => {
 
 Matter.Events.on(engine, "collisionActive", (e) => {
   e.pairs.forEach((pair) => {
-    if (!manager.stage) return;
+    if (!manager.level) return;
 
-    const itemA = manager.stage.itemFromPart(pair.bodyA);
-    const itemB = manager.stage.itemFromPart(pair.bodyB);
+    const itemA = manager.level.itemFromPart(pair.bodyA);
+    const itemB = manager.level.itemFromPart(pair.bodyB);
 
     itemA.collisions.add(itemB);
     itemB.collisions.add(itemA);
@@ -50,10 +52,10 @@ Matter.Events.on(engine, "collisionActive", (e) => {
 
 Matter.Events.on(engine, "collisionEnd", (e) => {
   e.pairs.forEach((pair) => {
-    if (!manager.stage) return;
+    if (!manager.level) return;
 
-    const itemA = manager.stage.itemFromPart(pair.bodyA);
-    const itemB = manager.stage.itemFromPart(pair.bodyB);
+    const itemA = manager.level.itemFromPart(pair.bodyA);
+    const itemB = manager.level.itemFromPart(pair.bodyB);
 
     itemA.collisions.add(itemB);
     itemB.collisions.add(itemA);
@@ -61,21 +63,21 @@ Matter.Events.on(engine, "collisionEnd", (e) => {
 });
 
 Matter.Events.on(engine, "beforeUpdate", () => {
-  if (!manager.stage) return;
+  if (!manager.level) return;
 
-  manager.stage.items.forEach((item) => {
+  manager.level.items.forEach((item) => {
     item.collisions.clear();
   });
 
-  manager.stage.beforeUpdate();
+  manager.level.beforeUpdate();
 });
 
 Matter.Events.on(engine, "afterUpdate", () => {
-  manager.stage?.afterUpdate();
+  manager.level?.afterUpdate();
 });
 
 Matter.Events.on(render, "beforeRender", () => {
-  if (!manager.stage) return;
+  if (!manager.level) return;
 
   const ctx = backdrop.getContext("2d");
 
@@ -86,26 +88,28 @@ Matter.Events.on(render, "beforeRender", () => {
   ctx.translate(dx, dy);
   ctx.scale(k, k);
 
-  manager.stage.beforeRender(ctx);
-  manager.stage.renderUnderlays(ctx);
+  manager.level.beforeRender(ctx);
+  manager.level.renderUnderlays(ctx);
 
   ctx.restore();
 });
 
 Matter.Events.on(render, "afterRender", () => {
-  if (!manager.stage) return;
+  if (!manager.level) return;
 
   const ctx = render.context;
 
   ctx.translate(dx, dy);
   ctx.scale(k, k);
 
-  manager.stage.renderOverlays(ctx);
-  manager.stage.afterRender(ctx);
+  manager.level.renderOverlays(ctx);
+  manager.level.afterRender(ctx);
+  manager.level.fadeWinScreenOut(ctx);
+  manager.level.fadeWinScreenIn(ctx);
 });
 
 window.addEventListener("mousedown", () => {
-  manager.stage?.mousedown();
+  manager.level?.mousedown();
 });
 
 window.addEventListener("mousemove", (event) => {
@@ -121,7 +125,21 @@ window.addEventListener("mousemove", (event) => {
 });
 
 window.addEventListener("mouseup", () => {
-  manager.stage?.mouseup();
+  manager.level?.mouseup();
+});
+
+document.getElementById("next-level").addEventListener("click", () => {
+  manager.nextLevel();
+
+  document.getElementById("next-level").disabled = true;
+  document.getElementById("select-level").disabled = true;
+});
+
+document.getElementById("select-level").addEventListener("click", () => {
+  manager.setLevel(LevelSelect);
+
+  document.getElementById("next-level").disabled = true;
+  document.getElementById("select-level").disabled = true;
 });
 
 window.addEventListener("resize", resize);
@@ -134,38 +152,38 @@ function resize() {
   render.options.width = window.innerWidth;
   render.options.height = window.innerHeight;
 
-  const stageRatio = manager.stageWidth() / manager.stageHeight();
+  const levelRatio = manager.levelWidth() / manager.levelHeight();
   const windowRatio = window.innerWidth / window.innerHeight;
 
-  if (windowRatio < stageRatio) {
-    const scaledWindowHeight = manager.stageWidth() / windowRatio;
+  if (windowRatio < levelRatio) {
+    const scaledWindowHeight = manager.levelWidth() / windowRatio;
     render.bounds.min.x = 0;
-    render.bounds.max.x = manager.stageWidth();
-    render.bounds.min.y = manager.stageHeight() - scaledWindowHeight;
-    render.bounds.max.y = manager.stageHeight();
+    render.bounds.max.x = manager.levelWidth();
+    render.bounds.min.y = manager.levelHeight() - scaledWindowHeight;
+    render.bounds.max.y = manager.levelHeight();
 
-    const scaledStageHeight = window.innerWidth / stageRatio;
+    const scaledLevelHeight = window.innerWidth / levelRatio;
     dx = 0;
-    dy = window.innerHeight - scaledStageHeight;
-    k = window.innerWidth / manager.stageWidth();
+    dy = window.innerHeight - scaledLevelHeight;
+    k = window.innerWidth / manager.levelWidth();
 
     quoteContainer.style.width = "100vw";
   } else {
-    const scaledWindowWidth = manager.stageHeight() * windowRatio;
-    render.bounds.min.x = manager.stageWidth() / 2 - scaledWindowWidth / 2;
-    render.bounds.max.x = manager.stageWidth() / 2 + scaledWindowWidth / 2;
+    const scaledWindowWidth = manager.levelHeight() * windowRatio;
+    render.bounds.min.x = manager.levelWidth() / 2 - scaledWindowWidth / 2;
+    render.bounds.max.x = manager.levelWidth() / 2 + scaledWindowWidth / 2;
     render.bounds.min.y = 0;
-    render.bounds.max.y = manager.stageHeight();
+    render.bounds.max.y = manager.levelHeight();
 
-    const scaledStageWidth = window.innerHeight * stageRatio;
-    dx = window.innerWidth / 2 - scaledStageWidth / 2;
+    const scaledLevelWidth = window.innerHeight * levelRatio;
+    dx = window.innerWidth / 2 - scaledLevelWidth / 2;
     dy = 0;
-    k = window.innerHeight / manager.stageHeight();
+    k = window.innerHeight / manager.levelHeight();
 
-    const percentWindowWidth = (scaledStageWidth / window.innerWidth) * 100;
+    const percentWindowWidth = (scaledLevelWidth / window.innerWidth) * 100;
     quoteContainer.style.width = `${percentWindowWidth}vw`;
   }
 
-  manager.stage.resizeEnclosure();
-  manager.stage.resizeLetterItems();
+  manager.level.resizeEnclosure();
+  manager.level.resizeLetterItems();
 }

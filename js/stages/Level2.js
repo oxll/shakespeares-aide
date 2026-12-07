@@ -1,8 +1,8 @@
-import { Stage } from "../stage/Stage.js";
+import { Level } from "../level/Level.js";
 import { Item } from "../item/Item.js";
 import { randint, contrastColor } from "../utils/utils.js";
 
-export class Stage1 extends Stage {
+export class Level2 extends Level {
   setDimensions() {
     this.width = 800;
     this.height = 400;
@@ -13,9 +13,9 @@ export class Stage1 extends Stage {
   }
 
   setQuote() {
-    this.quote = `“To be, or not to be, t[hat] is the [quest]ion”`;
+    this.quote = `“A [rose] by any other name would smell as [sweet]`;
 
-    this.citation = "*[Ham]let* (Act III, Scene I)";
+    this.citation = "*Romeo and Juliet* (Act II, Scene II)";
   }
 
   load() {
@@ -146,7 +146,6 @@ export class Stage1 extends Stage {
         },
       },
       {
-        // FIXME: need to fill in everything below
         answer: this.odyssey,
         resolve(blank) {
           blank.outerHTML = blank.innerHTML;
