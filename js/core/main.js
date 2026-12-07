@@ -23,7 +23,7 @@ export const mouse = { x: 0, y: 0 };
 Matter.Runner.run(runner, engine);
 Matter.Render.run(render);
 
-manager.setLevel(LevelSelect);
+manager.setLevel(Level1);
 resize();
 
 Matter.Events.on(engine, "collisionStart", (e) => {
@@ -142,9 +142,23 @@ document
   .getElementById("next-level")
   .addEventListener("click", () => manager.nextLevel());
 
-document
-  .getElementById("select-level")
-  .addEventListener("click", () => manager.toLevelSelect());
+document.querySelectorAll(".select-level").forEach((button) => {
+  button.addEventListener("click", () => manager.toLevelSelect());
+});
+
+const buttonGrid = document.querySelectorAll("#level-grid button").entries();
+
+for (const [index, button] of buttonGrid) {
+  button.addEventListener("click", () => {
+    document.getElementById("level-select-p").style.display = "none";
+    document.getElementById("level-select").style.display = "none";
+
+    document.querySelector("#navbar .select-level").style.display = "flex";
+    document.getElementById("reset-level").style.display = "flex";
+
+    manager.setLevel(manager.levels[index]);
+  });
+}
 
 window.addEventListener("resize", resize);
 

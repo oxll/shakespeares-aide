@@ -35,7 +35,8 @@
       <p id="navtitle" class="inter">
         <span class="libre">Shakespeare</span>'s Aide
       </p>
-      <button id="reset-level">↻ Reset Level</button>
+      <button type="button" class="select-level">⠿ Select Level</button>
+      <button type="button" id="reset-level">↻ Reset Level</button>
     </div>
 
     <div id="quote-container">
@@ -47,8 +48,18 @@
     <div id="win-screen">
       <p id="win-msg"></p>
       <br />
-      <button id="next-level">Next Level</button>
-      <button id="select-level">Select Level</button>
+      <button type="button" id="next-level">Next Level</button>
+      <button type="button" class="select-level">Select Level</button>
+    </div>
+
+    <p id="level-select-p" class="inter">Select a level:</p>
+
+    <div id="level-select">
+      <div id="level-grid">
+        <button type="button">1</button>
+        <button type="button">2</button>
+        <button type="button">3</button>
+      </div>
     </div>
 
     <svg

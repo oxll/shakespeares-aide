@@ -13,7 +13,7 @@ export class Level2 extends Level {
   }
 
   setQuote() {
-    this.quote = `“A [rose] by any other name would smell as [sweet]`;
+    this.quote = `“A [rose] by any other name would smell as [sweet]”`;
 
     this.citation = "*Romeo and Juliet* (Act II, Scene II)";
   }

@@ -44,7 +44,6 @@ button {
   display: block;
   height: 10vh;
   padding: 0 2vw;
-  margin: 5vh auto;
 
   font-family: "Inter", Arial, sans-serif;
   font-size: 8vmin;
@@ -70,26 +69,29 @@ button {
   position: fixed;
   flex: 0;
   width: 100%;
-  margin: 2.5%;
-  text-align: if(media(width < 800px): left; else: center;);
-  font-size: 150%;
-
+  margin: 2%;
+  text-align: left;
+  justify-content: flex-end;
+  font-size: clamp(0vw, 3vh, 4vw);
   pointer-events: none;
 }
 
 #navtitle span {
   font-style: italic;
-  font-size: 100%;
 }
 
 #navbar button {
   flex: none;
   height: 80%;
-  font-size: 100%;
+  font-size: clamp(0vw, 2vh, 3vw);
+}
+
+#navbar .select-level {
+  margin-left: auto;
 }
 
 #reset-level {
-  margin-right: 2.5%;
+  margin: 10px;
 }
 
 #quote-container {
@@ -109,6 +111,11 @@ button {
 #quote {
   font-family: "Libre Baskerville", "Times New Roman", serif;
   font-size: 6vmin;
+}
+
+#next-level,
+#win-screen .select-level {
+  margin: 5vh auto;
 }
 
 .blank {
@@ -138,6 +145,39 @@ button {
   font-weight: normal;
 
   opacity: 0;
+}
+
+#level-select-p {
+  position: fixed;
+  transform: translate(-50%, -50%);
+  left: 50%;
+  top: 20%;
+  font-size: 6vmin;
+
+  display: none;
+}
+
+#level-select {
+  margin: 0;
+  min-height: 100vh;
+  display: none;
+}
+
+#level-grid {
+  position: fixed;
+  transform: translate(-50%, -50%);
+  left: 50%;
+  top: 50%;
+  display: grid;
+  grid-template-columns: repeat(3, clamp(0px, 15vh, 100px));
+  gap: 5vw;
+  justify-content: center;
+  align-content: center;
+}
+
+#level-select button {
+  aspect-ratio: 1;
+  height: auto;
 }
 
 #win-msg {
