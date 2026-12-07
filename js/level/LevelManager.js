@@ -1,7 +1,7 @@
 import { leaveMainMenu } from "../core/main.js";
 import { Level1 } from "../levels/Level1.js";
-import { Level2 } from "../levels/Level2.js";
 import { Level3 } from "../levels/Level3.js";
+import { Level2 } from "../levels/Level2.js";
 import { LevelSelect } from "../levels/LevelSelect.js";
 import { disableButtons } from "../utils/utils.js";
 

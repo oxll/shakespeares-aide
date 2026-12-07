@@ -13,7 +13,7 @@ export class LevelSelect extends Level {
   }
 
   setBackgroundColor() {
-    this.backgroundColor = "#ffa";
+    this.backgroundColor = "#fca";
   }
 
   fadeWinScreenOut() {}

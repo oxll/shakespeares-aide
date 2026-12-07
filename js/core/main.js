@@ -5,8 +5,6 @@
 import { createEngine } from "./engine.js";
 import { LevelManager } from "../level/LevelManager.js";
 import { Level1 } from "../levels/Level1.js";
-import { Level2 } from "../levels/Level2.js";
-import { LevelSelect } from "../levels/LevelSelect.js";
 
 const { engine, render, runner } = createEngine();
 

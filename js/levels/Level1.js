@@ -13,7 +13,7 @@ export class Level1 extends Level {
   }
 
   setQuote() {
-    this.quote = `“To be, or not to be, t[hat] is the [quest]ion”`;
+    this.quote = "“To be, or not to be, t[hat] is the [quest]ion”";
 
     this.citation = "*[Ham]let* (Act III, Scene I)";
   }

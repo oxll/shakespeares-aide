@@ -9,159 +9,199 @@ export class Level3 extends Level {
   }
 
   setBackgroundColor() {
-    this.backgroundColor = "#ffa";
+    this.backgroundColor = "rgb(165, 176, 213)";
   }
 
   setQuote() {
-    this.quote = `“A [rose] by any other name would smell as [sweet]`;
+    this.quote =
+      "“All the [world]'s a s[tag]e, and all the men and women merely [p][l][a][y][e][r][s]”";
 
-    this.citation = "*Romeo and Juliet* (Act II, Scene II)";
+    this.citation = "*As You Like It* (Act II, Scene VII)";
   }
 
   load() {
     this.table = new Item(this)
-      .addPart("rectangle", "#562e0c", 0, 0, 300, 20)
-      .addPart("rectangle", "#562e0c", -120, 50, 20, 100)
-      .addPart("rectangle", "#562e0c", 120, 50, 20, 100)
+      .addPart("rectangle", "#562e0c", 0, 0, 200, 20)
+      .addPart("rectangle", "#562e0c", -75, 50, 20, 100)
+      .addPart("rectangle", "#562e0c", 75, 50, 20, 100)
       .addProperty("restitution", 0.8)
       .build(175, 300);
 
-    this.coatRack = new Item(this)
-      .addPart("rectangle", "#562e0c", 0, 0, 8, 300)
-      .addPart("rectangle", "#562e0c", -12.5, -115, 8, 50, {
-        angle: Math.PI * 0.85,
-      })
-      .addPart("rectangle", "#562e0c", 12.5, -115, 8, 50, {
-        angle: Math.PI * -0.85,
-      })
-      .addPart("rectangle", "#562e0c", -20, -65, 8, 65, {
-        angle: Math.PI * 0.775,
-      })
-      .addPart("rectangle", "#562e0c", 20, -65, 8, 65, {
-        angle: Math.PI * -0.775,
-      })
-      .addPart("rectangle", "#562e0c", -20, 140, 8, 60, {
-        angle: Math.PI / 3,
-      })
-      .addPart("rectangle", "#562e0c", 20, 140, 8, 60, {
-        angle: (Math.PI * 2) / 3,
-      })
-      .addPart("circle", "#562e0c", -27.5, -140, 8)
-      .addPart("circle", "#562e0c", 0, -155, 8)
-      .addPart("circle", "#562e0c", 26.5, -140, 8)
-      .addPart("circle", "#562e0c", -45, -93.5, 8)
-      .addPart("circle", "#562e0c", 45, -93.5, 8)
-      .addPart("circle", "#562e0c", -45, 155, 8)
-      .addPart("circle", "#562e0c", 0, 155, 8)
-      .addPart("circle", "#562e0c", 45, 155, 8)
-      .build(450, 200);
+    this.checkerboard = new Item(this)
+      .addPart("rectangle", "#854c1a", 0, 0, 150, 7.5)
+      .build(175, 260);
 
-    this.hat = new Item(this)
-      .addPart("rect", "brown", 0, 120, 50, 50)
-      .addPart("rect", "brown", 0, 140, 80, 20)
-      .build(100, 200);
+    this.checker1 = new Item(this)
+      .addPart("rectangle", "#000", 0, 0, 15, 7.5)
+      .build(170, 240);
 
-    this.plate = new Item(this)
-      .addPart("rect", "lightgrey", 0, 140, 80, 5)
-      .addPart("rect", "lightgrey", 0, 145, 50, 5)
-      .addProperty("restitution", 0.5)
-      .build(250, 240);
+    this.checker2 = new Item(this)
+      .addPart("rectangle", "#000", 0, 0, 15, 7.5)
+      .build(135, 240);
 
-    this.bread1 = new Item(this)
-      .addPart("rect", "tan", 0, 0, 50, 5)
-      .addProperty("restitution", 0.5)
-      .build(245, 200);
+    this.checker3 = new Item(this)
+      .addPart("rectangle", "#fff", 0, 0, 15, 7.5)
+      .build(200, 230);
 
-    this.cheese = new Item(this)
-      .addPart("rect", "beige", 0, 0, 40, 3)
-      .addProperty("restitution", 0.5)
-      .build(245, 210);
+    this.checker4 = new Item(this)
+      .addPart("rectangle", "#fff", 0, 0, 15, 7.5)
+      .build(155, 240);
 
-    this.ham = new Item(this)
-      .addPart("rect", "pink", 0, 0, 40, 6)
-      .addProperty("restitution", 0.5)
-      .build(245, 220);
+    this.checker5 = new Item(this)
+      .addPart("rectangle", "#fff", 0, 0, 15, 7.5)
+      .build(200, 230);
 
-    this.bread2 = new Item(this)
-      .addPart("rect", "tan", 0, 0, 50, 5)
-      .addProperty("restitution", 0.5)
-      .build(245, 230);
+    this.checker6 = new Item(this)
+      .addPart("rectangle", "#000", 0, 0, 15, 7.5)
+      .build(185, 240);
 
-    this.bookshelf = new Item(this)
-      .addPart("rectangle", "#562e0c", 0, -125, 150, 20)
-      .addPart("rectangle", "#562e0c", 0, 0, 150, 20)
-      .addPart("rectangle", "#562e0c", 0, 125, 150, 20)
-      .addUnderlay("fillRect", "#a35918", -70, -120, 140, 240)
-      .addUnderlay("fillRect", "#562e0c", -70, -120, 20, 240)
-      .addUnderlay("fillRect", "#562e0c", -70 + 120, -120, 20, 240)
-      .build(650, 200);
+    this.checker7 = new Item(this)
+      .addPart("rectangle", "#000", 0, 0, 15, 7.5)
+      .build(225, 240);
 
-    const titles = [
-      "Ethics",
-      "Logic",
-      "The Odyssey",
-      "Geography",
-      "Optics",
-      "Chemistry",
-      "Physics",
-      "Mathematics",
-      "Astronomy",
-      "Biology",
-    ];
+    this.cabinet = new Item(this)
+      .addPart("rectangle", "#562e0c", 0, 0, 15, 250)
+      .addPart("rectangle", "#562e0c", -90, -117, 165, 15)
+      .addPart("rectangle", "#562e0c", -90, -117 / 2, 165, 15)
+      .addPart("rectangle", "#562e0c", -90, 0, 165, 15)
+      .addPart("rectangle", "#562e0c", -90, 117 / 2, 165, 15)
+      .addPart("rectangle", "#562e0c", -90, 117, 165, 15)
+      .addOverlay("rect", "#854c1a", -100, -110, 170, 45)
+      .addOverlay("rect", "#854c1a", -100, -50, 170, 45)
+      .addOverlay("rect", "#854c1a", -100, 5, 170, 45)
+      .addOverlay("rect", "#854c1a", -100, 65, 170, 45)
+      .addOverlay(
+        "ellipse",
+        "#777",
+        -10,
+        -110 + 45 / 2,
+        5,
+        5,
+        0,
+        0,
+        Math.PI * 2,
+      )
+      .addOverlay("ellipse", "#777", -10, -50 + 45 / 2, 5, 5, 0, 0, Math.PI * 2)
+      .addOverlay("ellipse", "#777", -10, 10 + 45 / 2, 5, 5, 0, 0, Math.PI * 2)
+      .addOverlay("ellipse", "#777", -10, 70 + 45 / 2, 5, 5, 0, 0, Math.PI * 2)
+      .build(600, 250);
 
-    for (let i = 1; i <= 10; i++) {
-      const r = randint(0, 256);
-      const g = randint(0, 256);
-      const b = randint(0, 256);
+    this.tag = new Item(this)
+      .addPart("rectangle", "red", 0, 0, 20, 10)
+      .addPart("polygon", "red", -13, 0, 3, 5)
+      .build(600, 250);
 
-      const color = `rgb(${r}, ${g}, ${b})`;
-      const inverseColor = contrastColor(r, g, b);
-
-      this[`book${i}`] = new Item(this)
-        .addPart(
-          "rectangle",
-          color,
-          610 + 20 * ((i - 1) % 5),
-          150 + (i > 5 ? 100 : 0),
-          60 + Math.random() * 30,
-          20,
-        )
-        .addOverlay("fillText", inverseColor, titles[i - 1], 0, 4)
-        .build();
-
-      Matter.Body.setAngle(this[`book${i}`].body, Math.PI / 2);
-
-      if (titles[i - 1] === "The Odyssey") {
-        this.odyssey = this[`book${i}`];
-      }
-    }
+    this.globe = new Item(this)
+      .addPart("rectangle", "#b82", 0, 60, 50, 7.5)
+      .addPart("rectangle", "#b82", 0, 40, 7.5, 30)
+      .addPart("circle", "blue", 0, 0, 35)
+      .addOverlay(
+        "ellipse",
+        "#b82",
+        0,
+        -7.5,
+        42.5,
+        42.5,
+        0,
+        Math.PI / 6,
+        (7 * Math.PI) / 6,
+      )
+      .addOverlay("ellipse", "blue", 0, -7.5, 35, 35, 0, 0, Math.PI * 2)
+      .addOverlay("ellipse", "green", 0, -7.5, 35, 35, 0, Math.PI * 1.5, 0)
+      .addOverlay("ellipse", "green", -5, -7.5, 10, 10, 0, 0, Math.PI * 2)
+      .addOverlay("ellipse", "green", 17, 7.5, 4, 7, 0, 0, Math.PI * 2)
+      .addOverlay(
+        "ellipse",
+        "green",
+        -5,
+        -5,
+        30,
+        37.5,
+        0,
+        -Math.PI,
+        -Math.PI * 0.55,
+      )
+      .addOverlay(
+        "ellipse",
+        "green",
+        32,
+        -42.5,
+        30,
+        35,
+        0,
+        Math.PI * 0.47,
+        Math.PI,
+      )
+      .addOverlay(
+        "ellipse",
+        "green",
+        0,
+        -7.5,
+        5,
+        25,
+        Math.PI * 0.1,
+        0,
+        Math.PI * 0.92,
+      )
+      .build(600, 50);
   }
 
   defineBlanks() {
     this.blanks = [
       {
-        answer: this.hat,
+        answer: this.globe,
         resolve(blank) {
           blank.outerHTML = blank.innerHTML;
         },
       },
       {
-        answer: this.odyssey,
+        answer: this.tag,
         resolve(blank) {
           blank.outerHTML = blank.innerHTML;
         },
       },
       {
-        answer: this.ham,
+        answer: this.checker1,
+        resolve(blank) {
+          blank.outerHTML = blank.innerHTML;
+        },
+      },
+      {
+        answer: this.checker2,
+        resolve(blank) {
+          blank.outerHTML = blank.innerHTML;
+        },
+      },
+      {
+        answer: this.checker3,
+        resolve(blank) {
+          blank.outerHTML = blank.innerHTML;
+        },
+      },
+      {
+        answer: this.checker4,
+        resolve(blank) {
+          blank.outerHTML = blank.innerHTML;
+        },
+      },
+      {
+        answer: this.checker5,
+        resolve(blank) {
+          blank.outerHTML = blank.innerHTML;
+        },
+      },
+      {
+        answer: this.checker6,
+        resolve(blank) {
+          blank.outerHTML = blank.innerHTML;
+        },
+      },
+      {
+        answer: this.checker7,
         resolve(blank) {
           blank.outerHTML = blank.innerHTML;
         },
       },
     ];
-  }
-
-  beforeRender(ctx) {
-    ctx.fillStyle = "#f002";
-    ctx.fillRect(0, 0, this.width, this.height);
   }
 }
