@@ -23,7 +23,7 @@ export const mouse = { x: 0, y: 0 };
 Matter.Runner.run(runner, engine);
 Matter.Render.run(render);
 
-manager.setLevel(Level2);
+manager.setLevel(LevelSelect);
 resize();
 
 Matter.Events.on(engine, "collisionStart", (e) => {
@@ -32,6 +32,8 @@ Matter.Events.on(engine, "collisionStart", (e) => {
 
     const itemA = manager.level.itemFromPart(pair.bodyA);
     const itemB = manager.level.itemFromPart(pair.bodyB);
+
+    if (!itemA || !itemB) return;
 
     itemA.collisions.add(itemB);
     itemB.collisions.add(itemA);
@@ -45,6 +47,8 @@ Matter.Events.on(engine, "collisionActive", (e) => {
     const itemA = manager.level.itemFromPart(pair.bodyA);
     const itemB = manager.level.itemFromPart(pair.bodyB);
 
+    if (!itemA || !itemB) return;
+
     itemA.collisions.add(itemB);
     itemB.collisions.add(itemA);
   });
@@ -56,6 +60,8 @@ Matter.Events.on(engine, "collisionEnd", (e) => {
 
     const itemA = manager.level.itemFromPart(pair.bodyA);
     const itemB = manager.level.itemFromPart(pair.bodyB);
+
+    if (!itemA || !itemB) return;
 
     itemA.collisions.add(itemB);
     itemB.collisions.add(itemA);
@@ -128,19 +134,17 @@ window.addEventListener("mouseup", () => {
   manager.level?.mouseup();
 });
 
-document.getElementById("next-level").addEventListener("click", () => {
-  manager.nextLevel();
+document
+  .getElementById("reset-level")
+  .addEventListener("click", () => manager.resetLevel());
 
-  document.getElementById("next-level").disabled = true;
-  document.getElementById("select-level").disabled = true;
-});
+document
+  .getElementById("next-level")
+  .addEventListener("click", () => manager.nextLevel());
 
-document.getElementById("select-level").addEventListener("click", () => {
-  manager.setLevel(LevelSelect);
-
-  document.getElementById("next-level").disabled = true;
-  document.getElementById("select-level").disabled = true;
-});
+document
+  .getElementById("select-level")
+  .addEventListener("click", () => manager.toLevelSelect());
 
 window.addEventListener("resize", resize);
 

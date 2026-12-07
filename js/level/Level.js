@@ -1,7 +1,12 @@
 import { Item } from "../item/Item.js";
 import { LetterItem } from "../letter/LetterItem.js";
 import { mouse } from "../core/main.js";
-import { map, randomWinMessage } from "../utils/utils.js";
+import {
+  disableButtons,
+  enableButtons,
+  map,
+  randomWinMessage,
+} from "../utils/utils.js";
 
 export class Level {
   constructor(engine, render, manager) {
@@ -230,11 +235,15 @@ export class Level {
   fadeWinScreenOut(ctx) {
     if (this.hasWon()) return;
 
-    document.getElementById("navbar").style.display = "flex";
-    document.getElementById("quote-container").style.display = "block";
+    if (this.winScreenOpacity == 1) {
+      disableButtons();
 
-    for (const canvas of document.querySelectorAll("canvas")) {
-      canvas.style.display = "inline";
+      document.getElementById("navbar").style.display = "flex";
+      document.getElementById("quote-container").style.display = "block";
+
+      for (const canvas of document.querySelectorAll("canvas")) {
+        canvas.style.display = "inline";
+      }
     }
 
     if (this.winScreenOpacity > 0) {
@@ -256,10 +265,7 @@ export class Level {
 
       document.getElementById("win-screen").style.display = "none";
 
-      document.getElementById("navbar").style.zIndex = "3";
-
-      document.getElementById("next-level").disabled = false;
-      document.getElementById("select-level").disabled = false;
+      enableButtons();
     }
   }
 
@@ -267,7 +273,7 @@ export class Level {
     if (!this.hasWon()) return;
 
     if (this.winScreenOpacity == 0) {
-      document.getElementById("navbar").style.zIndex = -1;
+      document.getElementById("reset-level").disabled = true;
     }
 
     if (this.winScreenOpacity < 2) {

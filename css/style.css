@@ -63,7 +63,7 @@ button {
   flex-direction: row;
   align-items: center;
 
-  z-index: 0;
+  z-index: 3;
 }
 
 #navtitle {
@@ -99,8 +99,6 @@ button {
   top: 5%;
   left: 50%;
   transform: translateX(-50%);
-
-  background-color: #f002;
 
   text-align: center;
   font-optical-sizing: auto;

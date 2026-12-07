@@ -31,3 +31,15 @@ const winMessages = ["Congratulations!", "Well done!"];
 export function randomWinMessage() {
   return winMessages[randint(0, winMessages.length)];
 }
+
+export function disableButtons() {
+  document.querySelectorAll("button").forEach((button) => {
+    button.disabled = true;
+  });
+}
+
+export function enableButtons() {
+  document.querySelectorAll("button").forEach((button) => {
+    button.disabled = false;
+  });
+}
