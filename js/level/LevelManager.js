@@ -1,13 +1,15 @@
-import { Level1 } from "../stages/Level1.js";
-import { Level2 } from "../stages/Level2.js";
-import { LevelSelect } from "../stages/LevelSelect.js";
+import { leaveMainMenu } from "../core/main.js";
+import { Level1 } from "../levels/Level1.js";
+import { Level2 } from "../levels/Level2.js";
+import { Level3 } from "../levels/Level3.js";
+import { LevelSelect } from "../levels/LevelSelect.js";
 import { disableButtons } from "../utils/utils.js";
 
 export class LevelManager {
   constructor(engine, render) {
     this.engine = engine;
     this.render = render;
-    this.levels = [Level1, Level2, LevelSelect];
+    this.levels = [Level1, Level2, Level3, LevelSelect];
     this.level = null;
 
     this.winScreenOpacity = 0;

@@ -51,6 +51,28 @@ button {
   border-radius: 9999px;
 }
 
+#info-div {
+  display: none;
+  position: fixed;
+  text-align: center;
+  height: 100%;
+  top: 0%;
+  background: #fff;
+
+  z-index: 3;
+}
+
+#info-p {
+  font-size: 5vmin;
+  margin: 10vmin;
+}
+
+#info-div button {
+  position: fixed;
+  transform: translate(-50%, 0);
+  left: 50%;
+}
+
 #navbar {
   position: fixed;
   top: 0%;
@@ -72,7 +94,7 @@ button {
   margin: 2%;
   text-align: left;
   justify-content: flex-end;
-  font-size: clamp(0vw, 3vh, 4vw);
+  font-size: clamp(0vw, 2vh, 4vw);
   pointer-events: none;
 }
 
@@ -86,12 +108,13 @@ button {
   font-size: clamp(0vw, 2vh, 3vw);
 }
 
-#navbar .select-level {
+#navbar .info {
   margin-left: auto;
 }
 
+#navbar .select-level,
 #reset-level {
-  margin: 10px;
+  margin: 5px;
 }
 
 #quote-container {

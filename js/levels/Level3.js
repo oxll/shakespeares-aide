@@ -2,7 +2,7 @@ import { Level } from "../level/Level.js";
 import { Item } from "../item/Item.js";
 import { randint, contrastColor } from "../utils/utils.js";
 
-export class Level1 extends Level {
+export class Level3 extends Level {
   setDimensions() {
     this.width = 800;
     this.height = 400;
@@ -13,9 +13,9 @@ export class Level1 extends Level {
   }
 
   setQuote() {
-    this.quote = `“To be, or not to be, t[hat] is the [quest]ion”`;
+    this.quote = `“A [rose] by any other name would smell as [sweet]`;
 
-    this.citation = "*[Ham]let* (Act III, Scene I)";
+    this.citation = "*Romeo and Juliet* (Act II, Scene II)";
   }
 
   load() {
@@ -158,5 +158,10 @@ export class Level1 extends Level {
         },
       },
     ];
+  }
+
+  beforeRender(ctx) {
+    ctx.fillStyle = "#f002";
+    ctx.fillRect(0, 0, this.width, this.height);
   }
 }

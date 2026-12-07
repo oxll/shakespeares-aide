@@ -1,6 +1,6 @@
 import { Item } from "../item/Item.js";
 import { LetterItem } from "../letter/LetterItem.js";
-import { mouse } from "../core/main.js";
+import { mouse, isOnMainMenu } from "../core/main.js";
 import {
   disableButtons,
   enableButtons,
@@ -312,8 +312,9 @@ export class Level {
       }
 
       document.getElementById("win-screen").style.display = "block";
-      document.getElementById("win-msg").textContent = randomWinMessage();
-
+      if (!isOnMainMenu) {
+        document.getElementById("win-msg").textContent = randomWinMessage();
+      }
       this.winScreenIsRendered = true;
     } else {
       document.getElementById("win-screen").style.opacity =
@@ -409,6 +410,6 @@ export class Level {
   }
 
   hasWon() {
-    return !document.querySelector(".blank");
+    return isOnMainMenu || !document.querySelector(".blank");
   }
 }

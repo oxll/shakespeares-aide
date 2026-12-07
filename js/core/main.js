@@ -4,15 +4,23 @@
  */
 import { createEngine } from "./engine.js";
 import { LevelManager } from "../level/LevelManager.js";
-import { Level1 } from "../stages/Level1.js";
-import { Level2 } from "../stages/Level2.js";
-import { LevelSelect } from "../stages/LevelSelect.js";
+import { Level1 } from "../levels/Level1.js";
+import { Level2 } from "../levels/Level2.js";
+import { LevelSelect } from "../levels/LevelSelect.js";
 
 const { engine, render, runner } = createEngine();
 
 const backdrop = document.getElementById("backdrop");
 
 const manager = new LevelManager(engine, render);
+
+export let isOnMainMenu = true;
+
+export function leaveMainMenu() {
+  isOnMainMenu = false;
+}
+
+document.querySelector("#win-screen .select-level").style.display = "none";
 
 let dx = 0,
   dy = 0,
@@ -138,12 +146,31 @@ document
   .getElementById("reset-level")
   .addEventListener("click", () => manager.resetLevel());
 
-document
-  .getElementById("next-level")
-  .addEventListener("click", () => manager.nextLevel());
+document.getElementById("next-level").addEventListener("click", () => {
+  leaveMainMenu();
+
+  document.getElementById("next-level").textContent = "Next Level";
+
+  document.querySelector("#win-screen .select-level").style.display = "block";
+
+  manager.nextLevel();
+
+  document.getElementById("info-div").style.display = "block";
+});
+
+document.querySelectorAll(".info").forEach((button) => {
+  button.addEventListener("click", () => {
+    let display = document.getElementById("info-div").style.display;
+
+    document.getElementById("info-div").style.display =
+      display === "none" ? "block" : "none";
+  });
+});
 
 document.querySelectorAll(".select-level").forEach((button) => {
-  button.addEventListener("click", () => manager.toLevelSelect());
+  button.addEventListener("click", () => {
+    manager.toLevelSelect();
+  });
 });
 
 const buttonGrid = document.querySelectorAll("#level-grid button").entries();
