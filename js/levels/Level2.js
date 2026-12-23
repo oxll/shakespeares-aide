@@ -40,17 +40,17 @@ export class Level2 extends Level {
       .addProperty("restitution", 0.8)
       .build(375, 300);
 
+    this.apple = new Item(this)
+      .addPart("circle", "#a33", 20, 0, 20)
+      .addPart("rectangle", "#3e2108", 45, 0, 10, 5)
+      .build(375, 200);
+
     this.bag = new Item(this)
       .addPart("rectangle", "#816750", -40, 50, 10, 100)
       .addPart("rectangle", "#816750", 0, 100, 75, 10)
       .addPart("rectangle", "#816750", 40, 50, 10, 100)
-      .addOverlay("fillRect", "#816750", -40, -60, 80, 100)
+      .addMask("rect", "#816750", 0, 50, 80, 100)
       .addProperty("restitution", 0.8)
-      .build(375, 200);
-
-    this.apple = new Item(this)
-      .addPart("circle", "#a33", 20, 0, 20)
-      .addPart("rectangle", "#3e2108", 45, 0, 10, 5)
       .build(375, 200);
 
     this.table3 = new Item(this)

@@ -49,6 +49,9 @@ button {
   font-size: 8vmin;
 
   border-radius: 9999px;
+
+  display: inline-grid;
+  place-items: center;
 }
 
 #info-div {
@@ -112,9 +115,12 @@ button {
   margin-left: auto;
 }
 
-#navbar .select-level,
-#reset-level {
-  margin: 5px;
+#navbar .select-level {
+  margin-left: 10px;
+}
+
+#navbar #reset-level {
+  margin: 0 10px;
 }
 
 #quote-container {
@@ -169,38 +175,41 @@ button {
 
   opacity: 0;
 }
-
-#level-select-p {
+#level-select {
   position: fixed;
-  transform: translate(-50%, -50%);
+  top: 52.5%;
   left: 50%;
-  top: 20%;
-  font-size: 6vmin;
+  transform: translate(-50%, -50%);
+  z-index: 4;
 
   display: none;
+  text-align: center;
 }
 
-#level-select {
-  margin: 0;
-  min-height: 100vh;
-  display: none;
+#level-select-p {
+  margin: 0 0 8vmin 0;
+  font-size: 6vmin;
+  text-align: center;
 }
 
 #level-grid {
-  position: fixed;
-  transform: translate(-50%, -50%);
-  left: 50%;
-  top: 50%;
   display: grid;
-  grid-template-columns: repeat(3, clamp(0px, 15vh, 100px));
-  gap: 5vw;
+  grid-template-columns: repeat(4, min(15vmin, 100px));
+  gap: 5vmin;
   justify-content: center;
-  align-content: center;
 }
 
 #level-select button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
   aspect-ratio: 1;
+  width: 100%;
   height: auto;
+  padding: 0;
+  line-height: 1;
+  font-size: min(8vmin, 55px);
 }
 
 #win-msg {

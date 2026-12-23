@@ -5,6 +5,7 @@
 import { createEngine } from "./engine.js";
 import { LevelManager } from "../level/LevelManager.js";
 import { Level1 } from "../levels/Level1.js";
+import { Level2 } from "../levels/Level2.js";
 
 const { engine, render, runner } = createEngine();
 
@@ -12,7 +13,7 @@ const backdrop = document.getElementById("backdrop");
 
 const manager = new LevelManager(engine, render);
 
-export let isOnMainMenu = true;
+export let isOnMainMenu = false;
 
 export function leaveMainMenu() {
   isOnMainMenu = false;
@@ -177,11 +178,11 @@ const buttonGrid = document.querySelectorAll("#level-grid button").entries();
 
 for (const [index, button] of buttonGrid) {
   button.addEventListener("click", () => {
-    document.getElementById("level-select-p").style.display = "none";
     document.getElementById("level-select").style.display = "none";
 
     document.querySelector("#navbar .select-level").style.display = "flex";
     document.getElementById("reset-level").style.display = "flex";
+    document.querySelector("#navbar .info").style.display = "flex";
 
     manager.setLevel(manager.levels[index]);
   });

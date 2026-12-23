@@ -46,6 +46,12 @@ export class Item {
     return this;
   }
 
+  addMask(shape, color, ...dimensions) {
+    dimensions.push({ isSensor: true });
+    this.addPart(shape, color, ...dimensions);
+    return this;
+  }
+
   addUnderlay(underlay, color, ...dimensions) {
     this.underlayData.push({ underlay, color, dimensions });
     return this;

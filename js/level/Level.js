@@ -279,7 +279,9 @@ export class Level {
         this.manager.levelLockStatus[nextIndex] = false;
       }
 
-      document.getElementById("reset-level").disabled = true;
+      document.querySelectorAll("#navbar button").forEach((button) => {
+        button.disabled = true;
+      });
     }
 
     if (this.winScreenOpacity < 2) {
@@ -329,7 +331,9 @@ export class Level {
       }
 
       if (!this.manager.levelLockStatus.at(-1)) {
-        document.getElementById("next-level").style.display = "none";
+        document.querySelectorAll("#navbar button").forEach((button) => {
+          button.disabled = false;
+        });
       }
 
       this.winScreenIsRendered = true;
